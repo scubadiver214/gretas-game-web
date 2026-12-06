@@ -10,7 +10,7 @@ WORKDIR /app
 # ---- deps ----
 FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=s/04aca2aa-a855-4d08-8762-71065d178b04-/pnpm/store,target=/pnpm/store pnpm install --frozen-lockfile
 
 # ---- build ----
 FROM base AS build
